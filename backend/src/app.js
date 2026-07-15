@@ -1,27 +1,34 @@
 import express from "express";
-
 import { Server } from "socket.io";
-
+import { createServer } from "http";
 import mongoose from "mongoose";
-
 import cors from "cors";
 
 const app = express();
 
-
 app.use(cors());
 app.use(express.json());
 
+const server = createServer(app);
+const io = new Server(server);
+
+app.set("port", process.env.PORT || 8000);
 
 app.get("/home", (req, res) => {
     return res.json({ hello: "World" });
 });
 
 const start = async () => {
-    app.listen(8000, () => {
-        console.log("Listening on port 8000");
-    });
+  
+        const connectionDb = await mongoose.connect(
+            "mongodb://AeroMeet:suRAJ@ac-qivfxvb-shard-00-00.ocbt8sc.mongodb.net:27017,ac-qivfxvb-shard-00-01.ocbt8sc.mongodb.net:27017,ac-qivfxvb-shard-00-02.ocbt8sc.mongodb.net:27017/?ssl=true&replicaSet=atlas-v7z1rz-shard-0&authSource=admin&appName=Cluster0-AeroMeet"
+        );
 
-}
+        console.log(`MONGO Connected DB Host: ${connectionDb.connection.host}`);
+
+        server.listen(app.get("port"), () => {
+            console.log(`Listening on port ${app.get("port")}`);
+        });
+};
 
 start();
