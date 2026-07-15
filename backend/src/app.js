@@ -9,8 +9,9 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+
 const server = createServer(app);
-const io = new Server(server);
+const io =connectToSocket(server);
 
 app.set("port", process.env.PORT || 8000);
 
