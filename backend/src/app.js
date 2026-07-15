@@ -12,6 +12,7 @@ app.use(express.json());
 
 const server = createServer(app);
 const io =connectToSocket(server);
+import{connectToSocket} from "./controllers/socketManager.js";
 
 app.set("port", process.env.PORT || 8000);
 
