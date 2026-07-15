@@ -15,6 +15,8 @@ const io =connectToSocket(server);
 import{connectToSocket} from "./controllers/socketManager.js";
 
 app.set("port", process.env.PORT || 8000);
+app.use(express.json({limit:"40kb"}));
+app.use(express.urlencoded({limit:"40kb",extended:true}));
 
 app.get("/home", (req, res) => {
     return res.json({ hello: "World" });
