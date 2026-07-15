@@ -50,3 +50,5 @@ const register = async (req, res) => {
         res.json({message:`Something Went Wrong ${e}`})      
     }
 }
+
+export{login ,register }
