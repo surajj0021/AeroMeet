@@ -9,6 +9,6 @@
     }
  )
 
- const User=mongoose.Model("User",useSchema);
+const User = mongoose.model("User", userSchema);
 
  export {User};
